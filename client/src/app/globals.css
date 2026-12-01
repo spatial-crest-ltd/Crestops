@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   CrestOps design tokens
+   Light is the default; dark follows the OS unless data-theme overrides it.
+   --------------------------------------------------------------------------- */
+:root {
+  --canvas: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f7f9fb;
+  --surface-3: #eef2f6;
+  --line: #e2e8ef;
+  --line-strong: #cfd8e3;
+  --ink: #0d1727;
+  --muted: #55657c;
+  --subtle: #8a97aa;
+
+  --brand: #0e9f9a;
+  --brand-strong: #0a7f7b;
+  --brand-soft: #e2f4f3;
+  --brand-ink: #ffffff;
+
+  --nav: #0b1322;
+  --nav-2: #111c30;
+  --nav-line: #1b2740;
+  --nav-ink: #9fabc0;
+  --nav-ink-strong: #eef2f8;
+
+  --ok: #13996a;
+  --ok-soft: #e3f5ed;
+  --warn: #c7800a;
+  --warn-soft: #fcf1de;
+  --alarm: #d93b50;
+  --alarm-soft: #fce8eb;
+  --stale: #6f7c90;
+  --stale-soft: #eceff4;
+  --info: #3467cf;
+  --info-soft: #e6eefb;
+
+  --chart-1: #0e9f9a;
+  --chart-2: #3b6fd4;
+  --chart-grid: #e6ebf1;
+
+  --scene-top: #e9eef4;
+  --scene-bottom: #d9e1ea;
+
+  --shadow-sm: 0 1px 2px rgb(13 23 39 / 0.05);
+  --shadow-md: 0 1px 2px rgb(13 23 39 / 0.04), 0 6px 20px -6px rgb(13 23 39 / 0.12);
+  --shadow-lg: 0 2px 6px rgb(13 23 39 / 0.06), 0 24px 48px -12px rgb(13 23 39 / 0.22);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #080d17;
+    --surface: #0f1625;
+    --surface-2: #131b2c;
+    --surface-3: #192335;
+    --line: #1f2a3e;
+    --line-strong: #2b3850;
+    --ink: #e7ecf4;
+    --muted: #97a4b8;
+    --subtle: #677589;
+
+    --brand: #22b8b2;
+    --brand-strong: #3fcac4;
+    --brand-soft: #0f2d30;
+    --brand-ink: #04201f;
+
+    --nav: #060a13;
+    --nav-2: #0c1322;
+    --nav-line: #172136;
+
+    --ok: #2fc48c;
+    --ok-soft: #0f2a22;
+    --warn: #e9a23b;
+    --warn-soft: #2e2312;
+    --alarm: #f06476;
+    --alarm-soft: #34161d;
+    --stale: #8c98ab;
+    --stale-soft: #1c2433;
+    --info: #6e9bf0;
+    --info-soft: #14223d;
+
+    --chart-1: #14a19b;
+    --chart-2: #5b8deb;
+    --chart-grid: #1d2739;
+
+    --scene-top: #121b2b;
+    --scene-bottom: #0a101c;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.35), 0 24px 48px -12px rgb(0 0 0 / 0.6);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --canvas: #080d17;
+  --surface: #0f1625;
+  --surface-2: #131b2c;
+  --surface-3: #192335;
+  --line: #1f2a3e;
+  --line-strong: #2b3850;
+  --ink: #e7ecf4;
+  --muted: #97a4b8;
+  --subtle: #677589;
+
+  --brand: #22b8b2;
+  --brand-strong: #3fcac4;
+  --brand-soft: #0f2d30;
+  --brand-ink: #04201f;
+
+  --nav: #060a13;
+  --nav-2: #0c1322;
+  --nav-line: #172136;
+
+  --ok: #2fc48c;
+  --ok-soft: #0f2a22;
+  --warn: #e9a23b;
+  --warn-soft: #2e2312;
+  --alarm: #f06476;
+  --alarm-soft: #34161d;
+  --stale: #8c98ab;
+  --stale-soft: #1c2433;
+  --info: #6e9bf0;
+  --info-soft: #14223d;
+
+  --chart-1: #14a19b;
+  --chart-2: #5b8deb;
+  --chart-grid: #1d2739;
+
+  --scene-top: #121b2b;
+  --scene-bottom: #0a101c;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.35), 0 24px 48px -12px rgb(0 0 0 / 0.6);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-nav: var(--nav);
+  --color-nav-2: var(--nav-2);
+  --color-nav-line: var(--nav-line);
+  --color-nav-ink: var(--nav-ink);
+  --color-nav-ink-strong: var(--nav-ink-strong);
+
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-alarm: var(--alarm);
+  --color-alarm-soft: var(--alarm-soft);
+  --color-stale: var(--stale);
+  --color-stale-soft: var(--stale-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  80%, 100% { transform: scale(2.2); opacity: 0; }
+}
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-slide-up { animation: slide-up 220ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+.animate-slide-in-right { animation: slide-in-right 220ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+.animate-fade-in { animation: fade-in 160ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after,
+  .animate-slide-up,
+  .animate-slide-in-right,
+  .animate-fade-in {
+    animation: none;
+  }
+}

@@ -1,0 +1,24 @@
+# secrets / local config
+.env
+.env.local
+**/.env
+**/.env.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# uploaded IFC models, generated GLBs, report photos
+server/storage/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
